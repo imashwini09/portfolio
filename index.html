@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ashwini Kumar Samal — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #080b10;
+    --bg2: #0d1117;
+    --bg3: #141922;
+    --accent: #00ffc8;
+    --accent2: #7b61ff;
+    --text: #e8eaf0;
+    --muted: #7a8399;
+    --border: rgba(255,255,255,0.07);
+    --card-bg: #0e1421;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,11,16,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; font-family: var(--font-mono); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,255,200,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,200,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,255,200,0.07) 0%, transparent 70%); top: 50%; left: 40%; transform: translate(-50%,-55%); pointer-events: none; }
+  .hero-content { position: relative; max-width: 960px; }
+  .hero-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; opacity: 0; animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-label::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
+  h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 7.5vw, 6rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.025em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s ease 0.25s both; }
+  .accent-word { color: var(--accent); }
+  .hero-tagline { font-size: 1.1rem; color: var(--muted); max-width: 580px; margin-bottom: 3rem; line-height: 1.85; opacity: 0; animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-tagline strong { color: var(--text); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s ease 0.55s both; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; background: var(--accent); color: #080b10; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; text-decoration: none; border-radius: 4px; transition: opacity 0.2s, transform 0.2s; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border: 1px solid var(--border); color: var(--text); font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.05em; text-decoration: none; border-radius: 4px; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 2.5rem; opacity: 0; animation: fadeUp 0.7s ease 0.7s both; }
+  .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; margin-top: 0.1rem; }
+
+  section { padding: 7rem 4rem; }
+  .section-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 200px; }
+  h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3rem; }
+
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1.4rem; font-size: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .edu-block { margin-top: 2rem; padding: 1.2rem 1.5rem; border: 1px solid var(--border); border-left: 3px solid var(--accent2); border-radius: 4px; background: var(--bg3); }
+  .edu-deg { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; }
+  .edu-school { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-top: 0.2rem; }
+  .edu-year { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .skill-pill { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); transition: border-color 0.2s, color 0.2s; cursor: default; }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-pill.hi { border-color: rgba(0,255,200,0.3); color: var(--accent); }
+
+  .about-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem; font-family: var(--font-mono); font-size: 0.8rem; line-height: 2.1; position: sticky; top: 6rem; }
+  .bar { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+  .cc { color: #5a6580; } .ck { color: var(--accent2); } .cv { color: var(--accent); } .cs { color: #ff9d6c; } .cn { color: #79b8ff; }
+
+  #experience { background: var(--bg); }
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-period { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .tl-company { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--accent); }
+  .tl-badge { display: inline-block; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.65rem; padding: 0.2rem 0.6rem; background: rgba(0,255,200,0.08); border: 1px solid rgba(0,255,200,0.2); color: var(--accent); border-radius: 2px; }
+  .tl-role { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .tl-desc { color: var(--muted); font-size: 0.93rem; margin-bottom: 1rem; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.22rem 0.6rem; background: rgba(123,97,255,0.09); border: 1px solid rgba(123,97,255,0.22); color: #a89fff; border-radius: 2px; }
+
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: border-color 0.25s, transform 0.25s; position: relative; overflow: hidden; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.25s; }
+  .project-card:hover { border-color: rgba(0,255,200,0.2); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-bottom: 1rem; }
+  .project-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .project-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.65; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-tag { font-family: var(--font-mono); font-size: 0.67rem; padding: 0.2rem 0.5rem; background: rgba(0,255,200,0.05); border: 1px solid rgba(0,255,200,0.14); color: rgba(0,255,200,0.65); border-radius: 2px; }
+  .project-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .project-link { font-family: var(--font-mono); font-size: 0.73rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
+  .project-link:hover { color: var(--accent); }
+  .project-link svg { width: 13px; height: 13px; }
+
+  #contact { background: var(--bg); }
+  .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner p { color: var(--muted); margin-bottom: 3rem; font-size: 1rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.6rem; border: 1px solid var(--border); border-radius: 4px; color: var(--text); text-decoration: none; font-family: var(--font-mono); font-size: 0.78rem; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .contact-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 2rem 4rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section, #hero { padding: 5rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .hero-stats { gap: 1.8rem; flex-wrap: wrap; }
+    h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AKS.ai</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-label">AI Engineer &amp; Agent Builder</p>
+    <h1>Ashwini<br/><span class="accent-word">Kumar</span><br/>Samal</h1>
+    <p class="hero-tagline">
+      <strong>Building AI agents that solve real problems, not demos.</strong><br/>
+      From intelligent automation to production-grade agentic systems —<br/>turning real-world complexity into autonomous, decision-making software.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">See my work ↓</a>
+      <a href="mailto:ashwinisamal9@gmail.com" class="btn-outline">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">5+</div><div class="stat-label">Years of experience</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">Companies</div></div>
+      <div><div class="stat-num">∞</div><div class="stat-label">Agents in the wild</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Engineer.<br/>Agent builder.<br/>Problem solver.</h2>
+      <p>
+        I'm Ashwini — an AI/ML engineer based in India with <strong>5+ years of experience</strong> building software that thinks. I started as a systems engineer, moved deep into data and ML, and now I focus on building autonomous AI agents that handle real business problems end-to-end.
+      </p>
+      <p>
+        At <strong>Virtusa</strong>, I design and deploy agentic systems — from multi-step reasoning pipelines to tool-using LLM agents operating in production. Before that, at <strong>TCS</strong>, I built my engineering foundation across large-scale distributed systems and data pipelines over nearly 5 years.
+      </p>
+      <p>
+        I care about agents that are reliable, interpretable, and genuinely useful — not just impressive in a notebook.
+      </p>
+      <div class="edu-block">
+        <div class="edu-deg">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="edu-school">SOA University, Bhubaneswar</div>
+        <div class="edu-year">Graduated 2020</div>
+      </div>
+      <div class="skills-cloud">
+        <span class="skill-pill hi">Python</span>
+        <span class="skill-pill hi">LangChain</span>
+        <span class="skill-pill hi">LangGraph</span>
+        <span class="skill-pill hi">CrewAI</span>
+        <span class="skill-pill hi">LLMs / RAG</span>
+        <span class="skill-pill hi">OpenAI API</span>
+        <span class="skill-pill hi">Google ADK</span>
+        <span class="skill-pill">PyTorch</span>
+        <span class="skill-pill">FastAPI</span>
+        <span class="skill-pill">Flask</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">GKE</span>
+        <span class="skill-pill">Vertex AI</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Vector DBs</span>
+        <span class="skill-pill">MLflow</span>
+        <span class="skill-pill">HuggingFace</span>
+        <span class="skill-pill">Pandas / NumPy</span>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <div class="bar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        </div>
+        <div class="cc"># ashwini_samal.py</div><br/>
+        <div><span class="ck">name</span> = <span class="cs">"Ashwini Kumar Samal"</span></div>
+        <div><span class="ck">role</span> = <span class="cs">"AI / Agent Engineer"</span></div>
+        <div><span class="ck">location</span> = <span class="cs">"Bhubaneswar, India"</span></div><br/>
+        <div><span class="ck">stack</span> = [</div>
+        <div>&nbsp;&nbsp;<span class="cs">"LangGraph"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cs">"CrewAI"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cs">"RAG Pipelines"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cs">"Multi-Agent Systems"</span>,</div>
+        <div>]</div><br/>
+        <div><span class="ck">now</span> = {</div>
+        <div>&nbsp;&nbsp;<span class="cs">"company"</span>: <span class="cv">"Virtusa"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cs">"building"</span>: <span class="cv">"AI agents @ scale"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cs">"open_to"</span>: <span class="cv">"hard problems"</span>,</div>
+        <div>}</div><br/>
+        <div><span class="cn">print</span>(<span class="cs">"Let's build something real."</span>)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2>Where I've<br/>worked</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div>
+        <div class="tl-period">Dec 2025 — Present</div>
+        <div class="tl-company">Virtusa</div>
+        <div class="tl-badge">● Current</div>
+      </div>
+      <div>
+        <div class="tl-role">Senior Software Engineer</div>
+        <p class="tl-desc">Designing and deploying production-grade AI agent systems for enterprise clients. Building multi-agent orchestration pipelines using LangGraph and CrewAI, integrating tool-using LLMs into real business workflows. Responsible for agent reliability, observability, and continuous improvement in live environments.</p>
+        <div class="tl-tags">
+          <span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">CrewAI</span>
+          <span class="tag">Google ADK</span><span class="tag">Vertex AI</span><span class="tag">GKE</span>
+          <span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div>
+        <div class="tl-period">Mar 2021 — Dec 2025</div>
+        <div class="tl-company">TCS</div>
+      </div>
+      <div>
+        <div class="tl-role">System Engineer</div>
+        <p class="tl-desc">Worked across large-scale enterprise software systems for nearly 5 years — developing backend services, data pipelines, and automation tooling for global clients. Progressively moved toward ML-integrated solutions, building data-driven features and contributing to internal AI initiatives within the organisation.</p>
+        <div class="tl-tags">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">REST APIs</span>
+          <span class="tag">Data Pipelines</span><span class="tag">ML Integration</span><span class="tag">Automation</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <h2>Things I've<br/>shipped</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Multi-Agent Research Assistant</div>
+      <p class="project-desc">A crew of specialised AI agents — planner, researcher, critic, and writer — that collaboratively produce structured research reports from a single user query. Deployed with a FastAPI backend and Streamlit UI.</p>
+      <div class="project-stack"><span class="stack-tag">CrewAI</span><span class="stack-tag">LangChain</span><span class="stack-tag">OpenAI</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Streamlit</span></div>
+      <div class="project-links">
+        <a href="https://github.com/imashwini09" class="project-link" target="_blank">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">RAG-Powered Enterprise Q&amp;A</div>
+      <p class="project-desc">End-to-end retrieval-augmented generation system for internal knowledge bases. Hybrid dense + sparse retrieval over proprietary documents with citation grounding, achieving significant accuracy gains over naive LLM prompting.</p>
+      <div class="project-stack"><span class="stack-tag">LangChain</span><span class="stack-tag">FAISS</span><span class="stack-tag">OpenAI</span><span class="stack-tag">Pinecone</span><span class="stack-tag">FastAPI</span></div>
+      <div class="project-links">
+        <a href="https://github.com/imashwini09" class="project-link" target="_blank">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Autonomous Task Automation Agent</div>
+      <p class="project-desc">Tool-using LLM agent capable of browsing the web, executing code, reading files, and calling APIs to complete multi-step tasks end-to-end. Built with LangGraph for stateful, resumable agent workflows.</p>
+      <div class="project-stack"><span class="stack-tag">LangGraph</span><span class="stack-tag">Python</span><span class="stack-tag">OpenAI</span><span class="stack-tag">Tool Calling</span></div>
+      <div class="project-links">
+        <a href="https://github.com/imashwini09" class="project-link" target="_blank">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">LLM Evaluation Framework</div>
+      <p class="project-desc">Custom evaluation harness for benchmarking LLM-based agents across task completion, hallucination rate, latency, and cost. Supports multiple model providers and generates structured comparison reports.</p>
+      <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">MLflow</span><span class="stack-tag">OpenAI</span><span class="stack-tag">Pandas</span><span class="stack-tag">Plotly</span></div>
+      <div class="project-links">
+        <a href="https://github.com/imashwini09" class="project-link" target="_blank">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">04 — Contact</div>
+    <h2>Let's build<br/>something real.</h2>
+    <p>Open to AI/ML engineering roles, agent-building projects, and collaboration on hard problems. Drop me a line — I respond fast.</p>
+    <div class="contact-links">
+      <a href="mailto:ashwinisamal9@gmail.com" class="contact-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Email
+      </a>
+      <a href="https://www.linkedin.com/in/ashwini-samal-9685aa184/" class="contact-link" target="_blank">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/imashwini09" class="contact-link" target="_blank">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://leetcode.com/u/imash_9/" class="contact-link" target="_blank">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        LeetCode
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by Ashwini Kumar Samal · 2025</p>
+</footer>
+
+</body>
+</html>
